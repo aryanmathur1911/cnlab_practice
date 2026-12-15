@@ -22,8 +22,7 @@ public class UDP_Server {
             String reply = br.readLine();
 
             byte[] data = reply.getBytes(); //send to client
-            socket.send(new DatagramPacket(data, data.length,
-                    receive.getAddress(), receive.getPort()));
+            socket.send(new DatagramPacket(data, data.length, receive.getAddress(), receive.getPort()));
 
             if (reply.equalsIgnoreCase("exit")) {
                 System.out.println("Server exited.");
